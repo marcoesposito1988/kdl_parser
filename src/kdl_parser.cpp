@@ -36,7 +36,14 @@
 #include "kdl/frames_io.hpp"
 #include "urdf/model.hpp"
 #include "urdf/urdfdom_compatibility.h"
+#ifdef HAS_ROS
 #include "rcutils/logging_macros.h"
+#else
+#include <console_bridge/console.h>
+#define RCUTILS_LOG_ERROR_NAMED CONSOLE_BRIDGE_logError
+#define RCUTILS_LOG_WARN_NAMED CONSOLE_BRIDGE_logWarn
+#define RCUTILS_LOG_DEBUG_NAMED CONSOLE_BRIDGE_logDebug
+#endif
 
 
 namespace kdl_parser
